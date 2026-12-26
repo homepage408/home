@@ -149,16 +149,28 @@ main { margin: 0 var(--rel-kanan) 0 var(--rel); padding: 0 var(--pinggir); }
 
 /* ---------- Proyek ---------- */
 .karya, .pengalaman, .pendidikan { padding-top: var(--antar); }
-.kisi { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem 1.25rem; margin-top: 2.5rem; align-items: start; }
-/* Kartu 2 lebih pendek, jadi kartu 4 naik mengisi ruangnya */
-@media (min-width: 48.01rem) { .kisi article:nth-child(4) { margin-top: -9vw; } }
-.gambar { aspect-ratio: 1; overflow: hidden; }
-.gambar.pendek { aspect-ratio: 4 / 3; }
-.gambar img { width: 100%; height: 100%; object-fit: cover; transition: scale 900ms var(--lembut); }
-article:hover .gambar img { scale: 1.05; }
-.karya h3 { margin-top: 1rem; font-size: 1.125rem; font-weight: 700; letter-spacing: -0.02em; }
-.karya article p { margin-top: 0.25rem; max-width: 29rem; color: var(--redup); }
-.karya article .alat { color: var(--teks); font-size: 0.9375rem; margin-top: 0.5rem; }
+.kisi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem 1.25rem; margin-top: 2.5rem; }
+.gambar { aspect-ratio: 4 / 5; overflow: hidden; }
+.gambar img { width: 100%; height: 100%; object-fit: cover; }
+.karya h3 { margin-top: 1rem; font-size: 1.0625rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; }
+.karya article p { margin-top: 0.375rem; color: var(--redup); font-size: 0.9375rem; }
+.karya article .alat { color: var(--teks); }
+
+/* Saat ditunjuk kursor: foto menyala berwarna, yang lain meredup.
+   Hanya untuk perangkat dengan kursor; di layar sentuh foto selalu berwarna. */
+@media (hover: hover) {
+  .gambar img, summary img { filter: grayscale(1); transition: filter 400ms, scale 900ms var(--lembut); }
+  .kisi article, .pengalaman details { transition: opacity 300ms; }
+  .karya h3, .proyek { transition: color 200ms, translate 350ms var(--lembut); }
+
+  article:hover .gambar img { filter: none; scale: 1.08; }
+  article:hover h3 { color: var(--aksen-teks); }
+  .kisi:has(article:hover) article:not(:hover) { opacity: 0.45; }
+
+  summary:is(:hover, :focus-visible) img, details[open] summary img { filter: none; }
+  summary:hover .proyek { translate: 0.5rem 0; }
+  .pengalaman:has(summary:hover) details:not(:hover) { opacity: 0.45; }
+}
 
 /* ---------- Pengalaman ---------- */
 .pengantar { margin: 1rem 0 2rem; color: var(--redup); }
@@ -205,6 +217,12 @@ details > p { max-width: 38rem; margin-left: 8.25rem; padding-bottom: 1.75rem; }
 .kaki-bawah a { padding: 0.375rem 0; font-weight: 600; }
 .kaki-bawah p { margin-left: auto; padding: 0.375rem 0; }
 
+/* ---------- Tablet dan laptop kecil: proyek dua kolom ---------- */
+@media (max-width: 68rem) {
+  .kisi { grid-template-columns: 1fr 1fr; }
+  .gambar { aspect-ratio: 4 / 3; }
+}
+
 /* ---------- Layar tegak (HP dan tablet): laptop di bawah nama, bukan di pojok ---------- */
 @media (max-width: 48rem), (max-aspect-ratio: 1/1) {
   .pembuka { min-height: 0; }
@@ -229,8 +247,11 @@ details > p { max-width: 38rem; margin-left: 8.25rem; padding-bottom: 1.75rem; }
   .js .menu { padding: 5rem var(--pinggir) 3rem; }
 
   .pembuka { padding-top: 5rem; }
+  .gambar { aspect-ratio: 1; }
   .foto-lebar { aspect-ratio: 4 / 3; margin-inline: calc(var(--pinggir) * -1); }
-  .kisi { grid-template-columns: 1fr; gap: 2.5rem; }
+  .kisi { grid-template-columns: 1fr; gap: 1.75rem; }
+  .kisi article { display: grid; grid-template-columns: min(8rem, 33vw) minmax(0, 1fr); gap: 1rem; align-items: start; overflow-wrap: anywhere; }
+  .karya h3 { margin-top: 0; }
   summary { grid-template-columns: min(5.5rem, 24vw) minmax(0, 1fr) min(1.25rem, 6vw); gap: 0 1rem; }
   summary img { grid-row: 1 / 3; }
   .proyek { align-self: end; overflow-wrap: anywhere; }

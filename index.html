@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teguh Setiawan, Backend Engineer</title>
+  <meta name="description" content="Portofolio Teguh Setiawan, backend engineer di Sleman, Yogyakarta. Banyak bikin API pakai Go dan Node.js, sekarang lagi belajar full stack.">
+  <meta property="og:title" content="Teguh Setiawan, Backend Engineer">
+  <meta property="og:description" content="Banyak bikin API pakai Go dan Node.js, sekarang lagi belajar full stack.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#fbf8f2">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Dijalankan sebelum halaman tampil, supaya tema tidak berkedip
+    document.documentElement.classList.add("js");
+    try { document.documentElement.dataset.tema = localStorage.getItem("tema") || "terang"; } catch {}
+  </script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="lewati" href="#isi">Langsung ke isi</a>
+
+  <!-- Rel kiri dan kanan (di HP menjadi bilah atas) -->
+  <div class="rel-kiri"><a href="#kontak">Ngobrol, yuk</a></div>
+  <header class="rel-kanan">
+    <a class="rel-nama" href="#atas">Teguh Setiawan</a>
+    <button class="ikon" type="button" id="tema" aria-label="Pakai tema gelap" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="isi" d="M12 4a8 8 0 0 1 0 16z"/></svg>
+    </button>
+    <button class="ikon tombol-menu" type="button" id="buka-menu" aria-label="Buka menu" aria-expanded="false" aria-controls="menu" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>
+    </button>
+  </header>
+  <nav class="menu" id="menu" aria-label="Menu">
+    <a href="#keahlian">Keahlian</a>
+    <a href="#karya">Proyek</a>
+    <a href="#pengalaman">Pengalaman</a>
+    <a href="#pendidikan">Pendidikan</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+
+  <main id="isi">
+    <section class="pembuka" id="atas">
+      <p class="peran">Backend Engineer <span aria-hidden="true">|</span> Sleman, Yogyakarta</p>
+      <p class="judul-pembuka">Anak backend, <span>lagi belajar full stack.</span></p>
+
+      <h1>
+        <span class="tersembunyi">Teguh Setiawan</span>
+        <span class="nama" aria-hidden="true"><i>t</i><i>e</i><i>g</i><i>u</i><i>h</i></span>
+      </h1>
+
+      <div class="laptop"><img src="assets/laptop.webp" width="1500" height="879" alt="Laptop yang menampilkan kode JavaScript" fetchpriority="high"></div>
+
+      <div class="kenalan">
+        <p>Halo, saya Teguh. Selama ini saya banyak bikin API pakai Go dan Node.js.</p>
+        <a class="aksen" href="#karya">Lihat yang pernah saya bikin</a>
+      </div>
+    </section>
+
+    <section class="cerita">
+      <p class="menyala" id="menyala">Sejak 2021 saya ngoding di balik layar: dari pendaftaran vaksin, pembayaran bank, sampai pemantauan alat tambang. Sekarang saya mulai belajar frontend, biar bisa bikin aplikasi utuh dari database sampai tampilannya.</p>
+    </section>
+
+    <section class="keahlian" id="keahlian" aria-label="Keahlian">
+      <div class="baris">
+        <div>
+          <h2>Backend</h2>
+          <p>Go, Node.js, dan Python, buat bikin REST API, GraphQL, dan microservices.</p>
+        </div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v6H3zM3 13h18v6H3zM7 8h.01M7 16h.01"/></svg>
+      </div>
+      <div class="baris">
+        <div>
+          <h2>Database dan alat kerja</h2>
+          <p>Datanya di PostgreSQL atau MySQL, jalannya di Docker, kodenya di Git.</p>
+        </div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v13c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-13M4 12c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5"/></svg>
+      </div>
+      <div class="baris">
+        <div>
+          <!-- CONTOH: sesuaikan dengan yang benar-benar sedang kamu pelajari -->
+          <h2>Frontend <span class="belajar">masih belajar</span></h2>
+          <p>Mulai dari dasarnya dulu: HTML, CSS, dan JavaScript.</p>
+        </div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+      </div>
+    </section>
+
+    <div class="foto-lebar" id="foto-lebar">
+      <img src="assets/kode.webp" width="1600" height="1066" alt="Kode program di layar laptop dalam ruangan gelap" loading="lazy">
+    </div>
+
+    <section class="karya" id="karya" aria-labelledby="judul-karya">
+      <h2 class="besar" id="judul-karya">Yang pernah saya kerjakan, <span>2021 – 2025.</span></h2>
+
+      <div class="kisi">
+        <article>
+          <div class="gambar"><img src="assets/proyek/mandiri.webp" width="1000" height="1000" alt="Gedung-gedung perkantoran tinggi dilihat dari bawah" loading="lazy"></div>
+          <h3>Host-to-Host Mandiri dan Sinarmas</h3>
+          <p>Penghubung antara SAP milik Sinarmas dan Bank Mandiri, jadi pembayaran perusahaan bisa jalan otomatis.</p>
+          <p class="alat">Go, REST API. Jul – Okt 2022</p>
+        </article>
+
+        <article>
+          <div class="gambar pendek"><img src="assets/proyek/pefindo.webp" width="1000" height="750" alt="Grafik harga saham di layar gelap" loading="lazy"></div>
+          <h3>PEFINDO Rating</h3>
+          <p>Sistem buat menilai dan memberi peringkat emiten saham. Backend&#8209;nya saya bangun dari nol.</p>
+          <p class="alat">Go, REST API. Nov 2024 – Mar 2025</p>
+        </article>
+
+        <article>
+          <div class="gambar pendek"><img src="assets/proyek/fleeto.webp" width="1000" height="750" alt="Ekskavator dan truk besar di tambang batu bara" loading="lazy"></div>
+          <h3>Xmine Fleeto</h3>
+          <p>Buat memantau alat berat di tambang secara real time. Di sini saya ikut menggarap backend&#8209;nya.</p>
+          <p class="alat">Go, GraphQL, microservices. Jan – Apr 2023</p>
+        </article>
+
+        <article>
+          <div class="gambar"><img src="assets/proyek/1medix.webp" width="1000" height="1000" alt="Tangan bersarung mengambil dosis vaksin dengan alat suntik" loading="lazy"></div>
+          <h3>1Medix</h3>
+          <p>Tempat orang daftar dan dapat jadwal vaksin COVID&#8209;19. Backend&#8209;nya saya kerjakan dari nol.</p>
+          <p class="alat">Node.js, GraphQL. Jul 2021 – Mei 2022</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="pengalaman" id="pengalaman" aria-labelledby="judul-pengalaman">
+      <h2 class="besar" id="judul-pengalaman">Semuanya waktu saya di Xapiens, <span>Yogyakarta, 2021 – 2026.</span></h2>
+      <p class="pengantar">Selain empat proyek tadi, di PT Xapiens Teknologi Indonesia saya juga mengerjakan yang ini. Klik kalau mau tahu detailnya.</p>
+      <details>
+        <summary><img src="assets/proyek/moola.webp" width="400" height="300" alt="" loading="lazy"><span class="proyek">Moola<small>Backend</small></span><span class="waktu">Apr 2024 – Jan 2026</span></summary>
+        <p>Aplikasi internal kantor buat mencatat tugas, melaporkan kendala, dan mengotomatiskan pekerjaan rutin. Saya di bagian backend.</p>
+      </details>
+      <details>
+        <summary><img src="assets/proyek/kadin-anggota.webp" width="400" height="300" alt="" loading="lazy"><span class="proyek">KADIN Membership<small>Backend</small></span><span class="waktu">Des 2023 – Okt 2024</span></summary>
+        <p>Lewat sistem ini, anggota KADIN bisa memperpanjang lisensi dan mengurus data keanggotaannya. Saya mengerjakan fitur-fitur backend&#8209;nya.</p>
+      </details>
+      <details>
+        <summary><img src="assets/proyek/kadin-situs.webp" width="400" height="300" alt="" loading="lazy"><span class="proyek">Situs KADIN Indonesia<small>Web developer</small></span><span class="waktu">Jul 2023 – Okt 2024</span></summary>
+        <p>Situs resmi KADIN Indonesia, dibuat dengan WordPress. Saya mengembangkan dan merawatnya, termasuk urusan konten dan kecepatannya.</p>
+      </details>
+      <details>
+        <summary><img src="assets/proyek/kideco.webp" width="400" height="300" alt="" loading="lazy"><span class="proyek">Kideco Matrix<small>Backend</small></span><span class="waktu">Okt – Nov 2024</span></summary>
+        <p>Menghitung kinerja tambang dari siklus kerja dan cuaca, lalu mencocokkannya dengan standar operasional. Saya menulis logika hitungannya pakai Go.</p>
+      </details>
+      <p class="tautan-pengalaman">
+        <a class="aksen" href="https://linkedin.com/in/teguh-setiawan23">LinkedIn</a>
+        <a href="assets/Teguh-Setiawan-CV.pdf" download>Unduh CV (PDF)</a>
+      </p>
+    </section>
+
+    <section class="pendidikan" id="pendidikan" aria-labelledby="judul-pendidikan">
+      <h2 class="besar" id="judul-pendidikan">Sekolah <span>dan kursus.</span></h2>
+      <dl>
+        <div><dt>Teknik Informatika</dt><dd>Universitas Teknologi Yogyakarta</dd><dd>2016 – 2020</dd></div>
+        <div><dt>Teknik Komputer Jaringan</dt><dd>SMK Negeri 2 Banjar</dd><dd>2013 – 2016</dd></div>
+        <div><dt>Golang</dt><dd>Udemy</dd><dd>2022</dd></div>
+        <div><dt>Node.js</dt><dd>Refactory</dd><dd>2021</dd></div>
+        <div><dt>Scrum Fundamentals Certified</dt><dd>SCRUMstudy</dd><dd>2020</dd></div>
+        <div><dt>Agile Development using Scrum</dt><dd>Sanbercode</dd><dd>2020</dd></div>
+        <div><dt>Python Data Science, dasar dan lanjutan</dt><dd>Sanbercode</dd><dd>2020</dd></div>
+        <div><dt>Machine Learning</dt><dd>Digital Talent Scholarship</dd><dd>2019</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="kaki" id="kontak">
+    <div class="kaki-isi">
+      <h2>Mau ngobrol, tanya-tanya, atau ada kerjaan? Email aja.</h2>
+      <a class="surel" href="mailto:setiawanteguh1304@gmail.com">setiawanteguh1304<wbr>@gmail.com</a>
+      <p class="salin"><button type="button" id="salin" hidden>Salin email</button><span id="kabar" role="status"></span></p>
+      <div class="kaki-bawah">
+        <nav aria-label="Navigasi bawah">
+          <a href="#atas">Ke atas</a><a href="#karya">Proyek</a><a href="#pengalaman">Pengalaman</a>
+        </nav>
+        <nav aria-label="Tautan lain">
+          <a href="https://linkedin.com/in/teguh-setiawan23">LinkedIn</a><a href="assets/Teguh-Setiawan-CV.pdf" download>Unduh CV (PDF)</a>
+        </nav>
+        <p>Foto ilustrasi dari Unsplash dan USDA</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

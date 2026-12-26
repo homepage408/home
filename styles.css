@@ -36,6 +36,8 @@
 /* ---------- Dasar ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { overflow-x: clip; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+/* Monitor besar: seluruh ukuran ikut membesar perlahan, 16px di 1600px sampai 24px */
+@media (min-width: 100rem) { html { font-size: clamp(1rem, 0.375rem + 0.625vw, 1.5rem); } }
 body {
   margin: 0; overflow-x: clip;
   background: var(--latar); color: var(--teks);
@@ -95,7 +97,7 @@ main { margin: 0 var(--rel-kanan) 0 var(--rel); padding: 0 var(--pinggir); }
 .menu { display: none; }
 .js .menu {
   position: fixed; inset: 0 0 0 auto; z-index: 4; width: min(28rem, 100%);
-  display: flex; flex-direction: column; justify-content: center; gap: 0.5rem;
+  display: flex; flex-direction: column; justify-content: safe center; gap: 0.5rem; overflow-y: auto;
   padding: 5rem var(--rel-kanan) 3rem 3rem;
   background: var(--teks); color: var(--latar);
   font-size: 2rem; font-weight: 700; letter-spacing: -0.03em;
@@ -135,6 +137,7 @@ main { margin: 0 var(--rel-kanan) 0 var(--rel); padding: 0 var(--pinggir); }
 .menyala span { color: var(--redup); transition: color 350ms; }
 .menyala span.nyala { color: var(--teks); }
 
+.keahlian { scroll-margin-top: 3rem; }
 .baris {
   display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem;
   max-width: 58rem; padding: 1.75rem 0; border-bottom: 1px solid var(--garis);
@@ -144,13 +147,13 @@ main { margin: 0 var(--rel-kanan) 0 var(--rel); padding: 0 var(--pinggir); }
 .baris svg { flex: none; width: 2rem; fill: none; stroke: var(--redup); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .belajar { margin-left: 0.5rem; color: var(--aksen-teks); font-size: 1rem; letter-spacing: -0.01em; }
 
-.foto-lebar { margin-top: var(--antar); overflow: hidden; aspect-ratio: 16 / 9; clip-path: inset(calc(var(--tutup, 0) * 14%) calc(var(--tutup, 0) * 22%)); }
+.foto-lebar { margin-top: var(--antar); overflow: hidden; aspect-ratio: 16 / 9; width: 100%; max-height: 88svh; clip-path: inset(calc(var(--tutup, 0) * 14%) calc(var(--tutup, 0) * 22%)); }
 .foto-lebar img { width: 100%; height: 100%; object-fit: cover; scale: calc(1 + var(--tutup, 0) * 0.25); }
 
 /* ---------- Proyek ---------- */
 .karya, .pengalaman, .pendidikan { padding-top: var(--antar); }
 .kisi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem 1.25rem; margin-top: 2.5rem; }
-.gambar { aspect-ratio: 4 / 5; overflow: hidden; }
+.gambar { aspect-ratio: 4 / 5; width: 100%; max-height: max(16rem, 60svh); overflow: hidden; }
 .gambar img { width: 100%; height: 100%; object-fit: cover; }
 .karya h3 { margin-top: 1rem; font-size: 1.0625rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; }
 .karya article p { margin-top: 0.375rem; color: var(--redup); font-size: 0.9375rem; }
@@ -206,7 +209,7 @@ details > p { max-width: 38rem; margin-left: 8.25rem; padding-bottom: 1.75rem; }
 .kaki { background: var(--aksen); color: var(--di-aksen); padding: 0 var(--rel-kanan) 0 var(--rel); }
 .kaki-isi { container-type: inline-size; display: flex; flex-direction: column; min-height: 100svh; padding: 6rem var(--pinggir) 2.5rem; }
 .kaki h2 { font-size: 1.125rem; font-weight: 600; margin-top: auto; }
-.surel { margin-top: 1rem; color: var(--kertas); font-size: clamp(2rem, 6.5cqw, 6rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.055em; overflow-wrap: anywhere; }
+.surel { margin-top: 0.75rem; padding: 0.25rem 0; color: var(--kertas); font-size: clamp(2rem, 6.5cqw, 6rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.055em; overflow-wrap: anywhere; }
 .surel:hover { text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; }
 .salin { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 2rem; min-height: 3rem; }
 .salin button { min-height: 3rem; padding: 0 1.25rem; background: var(--di-aksen); color: #fbf8f2; font-weight: 700; }
@@ -214,14 +217,21 @@ details > p { max-width: 38rem; margin-left: 8.25rem; padding-bottom: 1.75rem; }
 .kaki :focus-visible { outline-color: var(--di-aksen); }
 .kaki-bawah { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.5rem 4rem; margin-top: auto; padding-top: 4rem; }
 .kaki-bawah nav { display: grid; }
-.kaki-bawah a { padding: 0.375rem 0; font-weight: 600; }
-.kaki-bawah p { margin-left: auto; padding: 0.375rem 0; }
+.kaki-bawah a { padding: 0.625rem 0; font-weight: 600; }
+.kaki-bawah p { margin-left: auto; padding: 0.625rem 0; }
 
 /* ---------- Tablet dan laptop kecil: proyek dua kolom ---------- */
 @media (max-width: 68rem) {
   .kisi { grid-template-columns: 1fr 1fr; }
   .gambar { aspect-ratio: 4 / 3; }
+  .laptop { width: min(62cqw, 82svh); } /* lebih besar, supaya tetap menyentuh nama */
 }
+
+/* ---------- Layar mendatar: nama tidak boleh mendorong isi lain keluar layar ---------- */
+@media (min-aspect-ratio: 1/1) and (min-width: 48.01rem) {
+  .nama { font-size: min(39.3cqw, max(11rem, 100svh - 20.5rem)); }
+}
+
 
 /* ---------- Layar tegak (HP dan tablet): laptop di bawah nama, bukan di pojok ---------- */
 @media (max-width: 48rem), (max-aspect-ratio: 1/1) {
@@ -230,10 +240,11 @@ details > p { max-width: 38rem; margin-left: 8.25rem; padding-bottom: 1.75rem; }
   .kenalan { width: auto; max-width: 24rem; margin-top: 0; padding-top: 2.5rem; }
 }
 
-/* ---------- Layar sempit ---------- */
-@media (max-width: 48rem) {
+/* ---------- Layar sempit, termasuk HP yang dimiringkan ---------- */
+@media (max-width: 48rem), (max-height: 30rem) {
   :root { --pinggir: 1.25rem; }
   main { margin: 0; }
+  .keahlian { scroll-margin-top: 4.5rem; }
   .kaki { padding: 0; }
   .rel-kiri { display: none; }
   .rel-kanan {
@@ -248,7 +259,7 @@ details > p { max-width: 38rem; margin-left: 8.25rem; padding-bottom: 1.75rem; }
 
   .pembuka { padding-top: 5rem; }
   .gambar { aspect-ratio: 1; }
-  .foto-lebar { aspect-ratio: 4 / 3; margin-inline: calc(var(--pinggir) * -1); }
+  .foto-lebar { aspect-ratio: 4 / 3; margin-inline: calc(var(--pinggir) * -1); width: auto; }
   .kisi { grid-template-columns: 1fr; gap: 1.75rem; }
   .kisi article { display: grid; grid-template-columns: min(8rem, 33vw) minmax(0, 1fr); gap: 1rem; align-items: start; overflow-wrap: anywhere; }
   .karya h3 { margin-top: 0; }
@@ -261,6 +272,17 @@ details > p { max-width: 38rem; margin-left: 8.25rem; padding-bottom: 1.75rem; }
   .pendidikan dl div { grid-template-columns: 1fr auto; padding: 0.75rem 0; }
   .pendidikan dt { grid-column: 1 / -1; }
   .kaki-bawah p { margin-left: 0; width: 100%; }
+}
+
+/* ---------- HP dimiringkan: teks di kiri, laptop di kanan, semuanya muat satu layar ---------- */
+@media (max-height: 30rem) and (min-aspect-ratio: 1/1) {
+  .pembuka { min-height: 100svh; padding: 3.5rem 0 0.5rem; }
+  .judul-pembuka { margin-top: 0.375rem; font-size: 1.5rem; }
+  .nama { font-size: min(17cqw, max(5rem, 100svh - 17.5rem)); }
+  .laptop { position: absolute; right: 0; bottom: 1.5rem; width: min(56cqw, 125svh); margin: 0; }
+  .kenalan { width: 40cqw; margin-top: auto; padding-top: 0.5rem; }
+  .js .menu { padding-block: 4rem 1rem; gap: 0; font-size: 1.5rem; }
+  .kisi { grid-template-columns: 1fr 1fr; gap: 1.75rem 1.5rem; }
 }
 
 /* ---------- Gerak ---------- */
